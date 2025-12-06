@@ -1,0 +1,112 @@
+---
+title: Advanced Features
+description: Explore powerful features for managing complex documentation projects
+---
+
+## Version Control
+
+JI Lao integrates with Git to provide robust version control for your documentation.
+
+<Steps>
+  <Step title="Connect Repository" icon="git-branch">
+    Link your Git repository to enable version tracking.
+  </Step>
+  <Step title="Branch Management" icon="git-branch">
+    Create branches for different documentation versions or features.
+  </Step>
+  <Step title="Merge Changes" icon="git-branch">
+    Merge approved changes and maintain change history.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Version control ensures you can track changes, revert mistakes, and collaborate safely.
+</Callout>
+
+## Collaboration Features
+
+<Tabs>
+  <Tab title="Team Access" icon="users">
+    Invite team members with different permission levels.
+    
+    | Role | Permissions |
+    |------|-------------|
+    | Viewer | Read-only access |
+    | Editor | Edit content |
+    | Admin | Full control |
+  </Tab>
+  <Tab title="Review Process" icon="check-circle">
+    Set up approval workflows for documentation changes.
+  </Tab>
+  <Tab title="Comments" icon="message-square">
+    Add threaded comments for feedback and discussion.
+  </Tab>
+</Tabs>
+
+## Custom Workflows
+
+<Expandable title="Automated Publishing" default-open="false">
+  Configure automated publishing when changes are merged to main branches.
+</Expandable>
+
+<CodeGroup tabs="YAML,JSON">
+  ```yaml
+# .jilao/workflow.yaml
+workflows:
+  - name: auto-publish
+    trigger: merge
+    branch: main
+    actions:
+      - publish
+      - notify
+  ```
+  ```json
+{
+  "workflows": [
+    {
+      "name": "auto-publish",
+      "trigger": "merge",
+      "branch": "main",
+      "actions": ["publish", "notify"]
+    }
+  ]
+}
+  ```
+</CodeGroup>
+
+## Analytics and Insights
+
+Track documentation usage and effectiveness with built-in analytics.
+
+<Columns cols={2}>
+  <Card title="Page Views" icon="eye" href="#">
+    Monitor which pages are most visited and when.
+  </Card>
+  <Card title="Search Analytics" icon="search" href="#">
+    Understand what users are searching for.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Analytics help you identify gaps in your documentation and improve user experience.
+</Callout>
+
+## Export Options
+
+JI Lao supports multiple export formats for offline use or integration with other systems.
+
+| Format | Description | Use Case |
+|--------|-------------|----------|
+| PDF | Portable document | Print or archive |
+| HTML | Web format | Static site generation |
+| Markdown | Plain text | GitHub integration |
+| JSON | Structured data | API consumption |
+
+<ExpandableGroup>
+  <Expandable title="Bulk Export" default-open="false">
+    Export entire projects or specific sections with custom filters.
+  </Expandable>
+  <Expandable title="Scheduled Exports" default-open="false">
+    Set up automatic exports on a regular schedule.
+  </Expandable>
+</ExpandableGroup>

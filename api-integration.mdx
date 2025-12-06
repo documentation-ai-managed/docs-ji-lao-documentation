@@ -1,0 +1,111 @@
+---
+title: API Integration
+description: Learn how to integrate JI Lao Documentation with your applications and workflows
+---
+
+## API Overview
+
+JI Lao provides a RESTful API that allows you to programmatically manage documentation projects, content, and collaborators.
+
+<Callout kind="info">
+  All API endpoints require authentication using API keys. Generate keys from your account settings.
+</Callout>
+
+## Authentication
+
+<Tabs>
+  <Tab title="Bearer Token" icon="key">
+    Include your API key in the Authorization header for all requests.
+    
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+         https://api.jilao.com/v1/projects
+    ```
+  </Tab>
+  <Tab title="API Key" icon="settings">
+    Pass the API key as a query parameter for simple requests.
+    
+    ```bash
+    curl "https://api.jilao.com/v1/projects?api_key=YOUR_API_KEY"
+    ```
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Generate Key" icon="key">
+    Navigate to your account settings and generate a new API key.
+  </Step>
+  <Step title="Store Securely" icon="lock">
+    Store the key securely and never expose it in client-side code.
+  </Step>
+  <Step title="Test Connection" icon="check">
+    Make a test API call to verify authentication works.
+  </Step>
+</Steps>
+
+## Core Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/projects` | GET | List all projects |
+| `/projects` | POST | Create new project |
+| `/projects/{id}` | GET | Get project details |
+| `/projects/{id}` | PUT | Update project |
+| `/projects/{id}` | DELETE | Delete project |
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+// Fetch project list
+const response = await fetch('/api/projects', {
+  headers: {
+    'Authorization': `Bearer ${apiKey}`,
+    'Content-Type': 'application/json'
+  }
+});
+const projects = await response.json();
+  ```
+  ```python
+import requests
+
+response = requests.get('/api/projects',
+                       headers={'Authorization': f'Bearer {api_key}'})
+projects = response.json()
+  ```
+</CodeGroup>
+
+<Expandable title="Error Handling" default-open="false">
+  Common error codes include 401 (unauthorized), 403 (forbidden), and 404 (not found). Always check response status before processing data.
+</Expandable>
+
+## Webhooks
+
+<Callout kind="tip">
+  Use webhooks to receive real-time notifications about documentation changes and project updates.
+</Callout>
+
+Configure webhook endpoints to receive JSON payloads when events occur:
+
+```json
+{
+  "event": "project.updated",
+  "project_id": "123",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "data": {
+    "name": "Updated Project Name"
+  }
+}
+```
+
+## Rate Limits
+
+| Plan | Requests/Minute | Requests/Hour |
+|------|-----------------|----------------|
+| Free | 100 | 1000 |
+| Pro | 1000 | 10000 |
+| Enterprise | Unlimited | Unlimited |
+
+<ExpandableGroup>
+  <Expandable title="Rate Limit Exceeded" default-open="false">
+    If you exceed rate limits, you'll receive a 429 status code. Implement exponential backoff in your retry logic.
+  </Expandable>
+</ExpandableGroup>

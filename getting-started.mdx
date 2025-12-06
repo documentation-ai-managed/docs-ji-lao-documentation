@@ -1,0 +1,76 @@
+---
+title: Getting Started
+description: Step-by-step guide to set up and start using JI Lao Documentation
+---
+
+## Overview
+
+Getting started with JI Lao Documentation is straightforward. This guide will walk you through creating your first documentation project and adding content.
+
+<Steps>
+  <Step title="Create Account" icon="user">
+    Sign up for a JI Lao account at our dashboard. Provide your email and choose a secure password.
+  </Step>
+  <Step title="Set Up Project" icon="folder">
+    Create a new documentation project and configure basic settings like project name and visibility.
+  </Step>
+  <Step title="Add Content" icon="file-text">
+    Import existing documentation or start writing new content using our Markdown editor.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Publish your documentation and share it with your team or the public.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  For the best experience, we recommend starting with a small project to familiarize yourself with the platform.
+</Callout>
+
+## Code Examples
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+// Initialize JI Lao client
+const client = new JILaoClient({
+  apiKey: 'your-api-key'
+});
+
+// Create a new project
+const project = await client.createProject({
+  name: 'My Documentation',
+  description: 'Project documentation'
+});
+  ```
+  ```python
+from jilao import JILaoClient
+
+client = JILaoClient(api_key='your-api-key')
+project = client.create_project(
+    name='My Documentation',
+    description='Project documentation'
+)
+  ```
+</CodeGroup>
+
+## Common Issues
+
+<ExpandableGroup>
+  <Expandable title="Account verification not received" default-open="false">
+    Check your spam folder and ensure the email address is correct. Contact support if issues persist.
+  </Expandable>
+  <Expandable title="Project creation fails" default-open="false">
+    Verify your account has the necessary permissions and try refreshing the page.
+  </Expandable>
+</ExpandableGroup>
+
+## Configuration Options
+
+| Setting | Description | Default |
+|---------|-------------|---------|
+| Visibility | Public or private access | Private |
+| Versioning | Enable version control | Enabled |
+| Collaborators | Team member access | Owner only |
+
+<Callout kind="alert">
+  Always review your project's visibility settings before publishing to ensure sensitive information remains secure.
+</Callout>
